@@ -93,10 +93,19 @@ export type Dict = {
     bio: { lead: string; rest: string }[];
     nameInline: string;
     stats: { n: string; label: string }[];
-    processTitle1: string;
-    processItalic: string;
-    processEnd: string;
-    steps: { n: string; title: string; body: string }[];
+  };
+  process: {
+    eyebrow: string;
+    titleLine1: string;
+    titleItalic: string;
+    titleEnd: string;
+    intro: string;
+    steps: {
+      day: string;   // e.g. "Day 0-1" / "Gün 0-1"
+      phase: string; // e.g. "Discovery" / "Keşif"
+      title: string;
+      body: string;
+    }[];
   };
   faq: {
     eyebrow: string;
@@ -387,29 +396,38 @@ const en: Dict = {
       { n: "20", label: "Categories live" },
       { n: "3", label: "Brands powered" },
     ],
-    processTitle1: "How the",
-    processItalic: "process",
-    processEnd: "works.",
+  },
+  process: {
+    eyebrow: "How we go from 0 to live",
+    titleLine1: "Four steps.",
+    titleItalic: "no",
+    titleEnd: "surprises.",
+    intro:
+      "A typical corporate build takes around 14 days end to end. Get briefed without getting buried in meetings — short check-ins, written summaries, no calendar tax.",
     steps: [
       {
-        n: "01",
-        title: "Listen & Plan",
-        body: "First I listen — to you, your goals, and the problems we’re solving. Without diving into technical detail, we map out how to grow your business.",
+        day: "Day 0-1",
+        phase: "Discovery",
+        title: "30-min call. Then a one-page brief.",
+        body: "I listen, you talk. Within 24 hours you get a written brief — scope, price, delivery date. Sign off or send notes back. That’s it.",
       },
       {
-        n: "02",
-        title: "Visualise",
-        body: "No surprises. I show you exactly how the site or panel will look and work, get your sign-off, before any code is written.",
+        day: "Day 2-5",
+        phase: "Design",
+        title: "You see it before it’s built.",
+        body: "Brand-language, high-fidelity design. No surprises at handover because there is no handover — same person designs and builds.",
       },
       {
-        n: "03",
-        title: "Build in the Background",
-        body: "You go on with your day. I build the system. I keep you informed at the milestones that matter — calmly, clearly, never overwhelming.",
+        day: "Day 6-12",
+        phase: "Build",
+        title: "You stay focused on your business.",
+        body: "I build openly, daily one-line update. You get a staging URL on day 8. Fixes happen instantly, not via tickets.",
       },
       {
-        n: "04",
-        title: "Turnkey & Support",
-        body: "I deliver a tested, polished, ready-to-use product. After launch I stay on call for technical support whenever you need it.",
+        day: "Day 13-14",
+        phase: "Launch",
+        title: "Launch + 30 days on me.",
+        body: "We go live together. The first month is on me — fixes, copy edits, performance polish — no extra invoices.",
       },
     ],
   },
@@ -756,29 +774,38 @@ const tr: Dict = {
       { n: "20", label: "Aktif kategori" },
       { n: "3", label: "Yönetilen marka" },
     ],
-    processTitle1: "Süreç",
-    processItalic: "nasıl",
-    processEnd: "işliyor.",
+  },
+  process: {
+    eyebrow: "0’dan yayına nasıl çıkıyoruz",
+    titleLine1: "Dört adım.",
+    titleItalic: "sürpriz",
+    titleEnd: "yok.",
+    intro:
+      "Tipik bir kurumsal yapı uçtan uca yaklaşık 14 gün sürer. Toplantılara gömülmeden bilgi sahibi olursun — kısa kontroller, yazılı özetler, takvim vergisi yok.",
     steps: [
       {
-        n: "01",
-        title: "Dinle ve Planla",
-        body: "Önce sizi, hedeflerinizi ve çözülmesi gereken problemleri dinliyorum. Teknik detaylara girmeden, işinizi nasıl büyütebileceğimizin haritasını çıkarıyoruz.",
+        day: "Gün 0-1",
+        phase: "Keşif",
+        title: "30 dk konuşma. Sonra tek sayfalık brief.",
+        body: "Ben dinlerim, sen anlatırsın. 24 saat içinde yazılı brief alırsın — kapsam, fiyat, teslim tarihi. İmzala ya da düzeltme gönder, hepsi bu.",
       },
       {
-        n: "02",
-        title: "Görselleştir",
-        body: "Sürprizlere yer yok. Sitenizin veya panelinizin nasıl görüneceğini ve nasıl çalışacağını, kodlamaya başlamadan önce netleştirip onayınızı alıyorum.",
+        day: "Gün 2-5",
+        phase: "Tasarım",
+        title: "Yapılmadan görüyorsun.",
+        body: "Markanın diliyle yüksek çözünürlüklü tasarım. Teslimde sürpriz yok çünkü teslim yok — aynı kişi tasarlıyor ve yapıyor.",
       },
       {
-        n: "03",
-        title: "Arka Planda İnşa Et",
-        body: "Siz günlük işlerinize devam ederken, ben sistemi kuruyorum. Süreç boyunca sizi yormadan, sadece bilmeniz gereken aşamalarda düzenli ve anlaşılır şekilde bilgilendiriyorum.",
+        day: "Gün 6-12",
+        phase: "Yapım",
+        title: "Sen işine devam ediyorsun.",
+        body: "Açıkça inşa ederim, her gün tek satırlık güncelleme. 8. günde staging URL’ini alırsın. Düzeltmeler ticket’la değil, anlık olur.",
       },
       {
-        n: "04",
-        title: "Anahtar Teslim & Destek",
-        body: "Her şeyi test edilmiş, kusursuz çalışan ve kullanıma hazır bitmiş bir ürün teslim ediyorum. İş bitiminde de teknik destekle her zaman yanınızda oluyorum.",
+        day: "Gün 13-14",
+        phase: "Yayın",
+        title: "Yayın + 30 gün benden.",
+        body: "Birlikte yayına alırız. İlk ay yanındayım — düzeltmeler, metin değişiklikleri, performans rötuşları — ek ücret yok.",
       },
     ],
   },

@@ -52,37 +52,6 @@ export default function About() {
             </p>
           ))}
         </Reveal>
-
-        <div className="mt-24 md:mt-36">
-          <Reveal>
-            <h3 className="font-sans font-bold uppercase leading-[0.92] tracking-[-0.03em] text-[clamp(2rem,5.5vw,4.5rem)] max-w-4xl">
-              {upper(dict.about.processTitle1)}{" "}
-              <span className="font-serif italic font-normal lowercase text-fg-soft">
-                {dict.about.processItalic}
-              </span>{" "}
-              {upper(dict.about.processEnd)}
-            </h3>
-          </Reveal>
-
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {dict.about.steps.map((s, i) => (
-              <Reveal key={s.n} delay={i * 0.08}>
-                <div className="surface-card p-6 md:p-7 h-full flex flex-col">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-mono text-xs text-muted">{s.n}</span>
-                    <span className="text-accent">●</span>
-                  </div>
-                  <h4 className="mt-12 text-2xl font-semibold tracking-[-0.02em]">
-                    {s.title}
-                  </h4>
-                  <p className="mt-3 text-fg-soft text-sm leading-relaxed">
-                    {s.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

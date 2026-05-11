@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dgkn.dev
 
-## Getting Started
+Personal portfolio site for **Doğukan Yalçınkaya** — independent software developer based in Istanbul.
 
-First, run the development server:
+🌐 Live: [dgkn.dev](https://dgkn.dev) · 🇬🇧 [English](https://dgkn.dev/en) · 🇹🇷 [Türkçe](https://dgkn.dev/tr)
+
+---
+
+## Stack
+
+| Layer            | Tool                                    |
+| ---------------- | --------------------------------------- |
+| Framework        | Next.js 16 (App Router, Turbopack)      |
+| Language         | TypeScript                              |
+| Styling          | Tailwind CSS v4 (custom `@theme` tokens) |
+| UI primitives    | shadcn/ui (Accordion) · Radix           |
+| Motion           | Framer Motion                           |
+| Email transport  | Resend (serverless route)               |
+| Hosting          | Vercel                                  |
+| Domain & email   | Cloudflare (DNS + Email Routing forward) |
+
+## Features
+
+- Bilingual (`en` / `tr`) via `[locale]` segment + custom `DictProvider`
+- Locale-aware uppercase (correct Turkish dotted-İ vs dotless-I)
+- Per-project case study pages at `/[locale]/work/[slug]`
+- Inline contact form with anti-bot honeypot + Resend backend
+- Live activity panel ("NowPanel") with Core Web Vitals indicators
+- FAQ section with `FAQPage` JSON-LD schema (rich results eligible)
+- Static SEO: sitemap.xml, robots.txt, hreflang alternates, per-page canonical
+- Light/dark theme toggle (autumn warmth ↔ neon-on-charcoal)
+- Mobile-first responsive across all sections
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Required for the contact form (Resend)
+RESEND_API_KEY=re_xxxxxxxxxx
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Pull from Vercel:
 
-## Learn More
+```bash
+vercel env pull .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/
+├─ app/
+│  ├─ [locale]/             ← bilingual routes
+│  │  ├─ page.tsx           ← homepage
+│  │  └─ work/[slug]/       ← case study pages
+│  ├─ api/contact/          ← form submission (Resend)
+│  └─ globals.css           ← Tailwind v4 @theme + custom utilities
+├─ components/              ← Hero, Work, Services, NowPanel, ContactForm…
+└─ lib/
+   ├─ dictionary.ts         ← all i18n copy (en + tr)
+   └─ site.ts               ← SITE_URL single source of truth
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design system
 
-## Deploy on Vercel
+See `brand.json` for tokens (colors, fonts, type scale, components, voice & tone).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Primary brand fonts (loaded via `next/font/google`):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Geist** — sans
+- **Geist Mono** — mono
+- **Instrument Serif** — editorial italic accents
+
+## License
+
+Source code: personal project, no license granted.
+Brand, copy, and project case studies are © Doğukan Yalçınkaya.

@@ -1,0 +1,207 @@
+{
+  "$schema": "https://anthropic.com/claude-design/brand-schema-v1.json",
+  "name": "Doğukan Yalçınkaya — dgkn.dev",
+  "description": "Personal portfolio for an Istanbul-based independent software developer. Premium, editorial, dark-first. Audience: non-technical business owners and academic clients.",
+
+  "fonts": {
+    "_note": "All three fonts are loaded via next/font/google in the live site. When Claude Design renders, fetch from Google Fonts CDN directly.",
+    "import_url": "https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&family=Instrument+Serif:ital@0;1&display=swap",
+    "families": {
+      "sans": {
+        "name": "Geist",
+        "source": "google-fonts",
+        "weights": [400, 500, 600, 700, 800],
+        "css_var": "--font-geist-sans",
+        "fallback": "ui-sans-serif, system-ui, sans-serif",
+        "usage": "Body text, navigation, buttons, paragraphs. Used uppercase + bold for big display headlines."
+      },
+      "mono": {
+        "name": "Geist Mono",
+        "source": "google-fonts",
+        "weights": [400, 500],
+        "css_var": "--font-geist-mono",
+        "fallback": "ui-monospace, monospace",
+        "usage": "Eyebrows, labels, badges, technical micro-copy. Always with letter-spacing."
+      },
+      "serif": {
+        "name": "Instrument Serif",
+        "source": "google-fonts",
+        "weights": [400],
+        "styles": ["normal", "italic"],
+        "css_var": "--font-instrument-serif",
+        "fallback": "ui-serif, Georgia, serif",
+        "usage": "Editorial italic accents inside otherwise sans-bold headings. Pull-quotes. Decorative numerals (e.g. /'26 mark)."
+      }
+    }
+  },
+
+  "colors": {
+    "_note": "Two themes: dark (default) and light. Inside .mockup-scope, tokens flip to mockup-* values to invert mockups against site palette.",
+
+    "dark": {
+      "bg":         "#0d0e10",
+      "bg-soft":    "#17181c",
+      "card":       "#1c1e22",
+      "fg":         "#f5f5f4",
+      "fg-soft":    "#d4d4d8",
+      "muted":      "#8a8c92",
+      "line":       "#2a2c31",
+      "accent":     "#d4ff00",
+      "accent-soft":"#b3e600",
+      "accent-2":   "#ff5a1f",
+      "warm":       "#ff5a1f",
+      "violet":     "#8b5cf6"
+    },
+
+    "light": {
+      "_palette_intent": "Autumn warmth — sand, parchment, walnut. Lower contrast than typical light theme.",
+      "bg":         "#f1e8d2",
+      "bg-soft":    "#f8f0db",
+      "card":       "#fdf6e2",
+      "fg":         "#1f160c",
+      "fg-soft":    "#3d2e1d",
+      "muted":      "#8a6f50",
+      "line":       "#d4c2a0",
+      "accent":     "#5d6f00",
+      "accent-soft":"#768a00",
+      "accent-2":   "#b8421c",
+      "warm":       "#b8421c",
+      "violet":     "#7c2d92"
+    },
+
+    "mockup_dark_inverted_for_light_site": {
+      "bg":     "#0d0e10",
+      "card":   "#1c1e22",
+      "fg":     "#f5f5f4",
+      "muted":  "#8a8c92",
+      "line":   "#2a2c31",
+      "accent": "#d4ff00",
+      "warm":   "#ff5a1f"
+    }
+  },
+
+  "typography": {
+    "scale_strategy": "Fluid type with `clamp(min, vw, max)`. Minimum tightens for mobile, max caps prevent oversize on wide screens.",
+
+    "scales": {
+      "hero_h1": {
+        "css": "clamp(2.5rem, 9vw, 7.5rem)",
+        "leading": "0.95 (md: 0.95)",
+        "tracking": "-0.04em",
+        "treatment": "uppercase sans-bold + italic serif lowercase accent on middle line"
+      },
+      "section_h2_large": {
+        "css": "clamp(2.5rem, 7vw, 5.5rem)",
+        "leading": "0.92",
+        "tracking": "-0.03em",
+        "treatment": "uppercase sans-bold + italic serif accent"
+      },
+      "section_h2_medium": {
+        "css": "clamp(2.25rem, 5vw, 4rem)",
+        "leading": "0.95 (md: 0.92)",
+        "tracking": "-0.03em"
+      },
+      "h3_italic": {
+        "css": "clamp(2.5rem, 5.5vw, 4.5rem)",
+        "leading": "0.98",
+        "tracking": "-0.02em",
+        "treatment": "font-serif italic font-normal lowercase"
+      },
+      "subheading": {
+        "css": "text-base md:text-lg",
+        "leading": "relaxed (~1.6)",
+        "color": "fg-soft"
+      },
+      "body": {
+        "css": "text-base md:text-lg",
+        "leading": "relaxed",
+        "color": "fg-soft"
+      },
+      "eyebrow": {
+        "css": "text-[0.72rem] uppercase",
+        "tracking": "0.18em",
+        "weight": 500,
+        "font_family": "mono",
+        "color": "muted"
+      },
+      "display_numerals": {
+        "css": "clamp(2rem, 5vw, 5.25rem)",
+        "tracking": "-0.03em",
+        "leading": "0.95",
+        "font_family": "serif italic"
+      }
+    },
+
+    "utilities": {
+      "text-display": "font-family: serif; italic; letter-spacing: -0.04em; line-height: 0.92",
+      "text-eyebrow": "font-family: mono; size: 0.72rem; weight: 500; letter-spacing: 0.18em; uppercase; color: muted"
+    },
+
+    "uppercase_rule": "Locale-aware. Strings are pre-uppercased in React via toLocaleUpperCase('tr-TR' | 'en-US') — never rely on CSS text-transform alone (browser inconsistency with Turkish dotted-İ vs dotless-I)."
+  },
+
+  "spacing": {
+    "section_padding_y": "py-20 md:py-32 (typical) · py-24 md:py-36 (large)",
+    "section_padding_x": "px-6 lg:px-10",
+    "container_max_width": "max-w-7xl (1280px)",
+    "vertical_rhythm": "mb-6 (eyebrow) → mb-8 (hero sub) → mt-12 md:mt-16 (between blocks) → mt-20 md:mt-28 (between sections internally)",
+    "border_radius": {
+      "card":  "1.25rem (20px)",
+      "pill":  "9999px (full)",
+      "input": "0.375rem (6px)",
+      "image": "1rem to 1.5rem"
+    }
+  },
+
+  "components": {
+    "surface_card": {
+      "css": "background: card; border: 1px solid line; border-radius: 1.25rem;",
+      "usage": "Standard content card surface. Used on Service items, Process steps, Inner widgets."
+    },
+    "primary_button": {
+      "css": "rounded-full bg-fg text-bg px-6 py-3 text-sm font-medium hover:bg-accent transition-colors",
+      "usage": "Main CTAs (Hero primary, Form submit, Visit live)."
+    },
+    "secondary_button": {
+      "css": "rounded-full border border-line text-fg px-6 py-4 text-sm font-medium hover:border-fg",
+      "usage": "Hero secondary, alternative actions."
+    },
+    "link_underline": {
+      "css": "underline thin animated from left on hover",
+      "usage": "Inline links, navigation, secondary actions."
+    },
+    "eyebrow_label": {
+      "css": "text-eyebrow utility — mono uppercase, tracking 0.18em, muted color, with optional 8px width line accent before",
+      "usage": "Section identifiers, project metadata (client · year), badges."
+    },
+    "input_field": {
+      "css": "bg-transparent border border-line rounded-md px-4 py-3 text-fg placeholder-muted focus:outline-none focus:border-fg",
+      "usage": "Contact form inputs and textarea."
+    }
+  },
+
+  "voice_and_tone": {
+    "languages": ["en", "tr"],
+    "audience": "Non-technical business owners and academic clients (e.g. Kadir Has University, Uskumruköy Residences).",
+    "tone": "Calm, direct, confident. No marketing fluff. Premium feel without being aloof. Reads like Stripe or Linear, not like agency boilerplate.",
+    "avoid": "Hyperbole, exclamation marks, emoji, jargon, pitch-deck superlatives.",
+    "prefer": "Concrete verbs, specific numbers (650K+ votes, 6-week delivery), short paragraphs, italic serif used sparingly for editorial accent."
+  },
+
+  "motion_principles": {
+    "library": "framer-motion",
+    "philosophy": "Subtle, never distracting. Most motion is entrance reveals (slide-up, fade-in) and scroll-driven parallax. Avoid bounce or spring overshoot for primary content.",
+    "common_patterns": [
+      "HeroLine: slide-up word reveal with overflow-hidden mask, custom stagger 0.07–0.08s",
+      "Reveal wrapper: opacity + y entrance on viewport intersection",
+      "ServiceFrame: scroll-driven parallax (useTransform + useSpring) on visual + numeral + title",
+      "CyclingWord: font-style cycling animation in inline-grid stack to prevent layout shift"
+    ]
+  },
+
+  "structural_principles": {
+    "single_page_flow": "Hero → Marquee → Work → Services → WhyMe → Security → About → FAQ → Contact",
+    "case_study_pages": "/[locale]/work/[slug] — separate route per project with problem / approach / outcome / stack sections",
+    "i18n": "Two locales (en, tr). All copy via `dictionary.ts`. Content is locale-aware; URLs are stable across locales (same slug)."
+  }
+}

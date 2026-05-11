@@ -2,19 +2,26 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
 import { useLocale } from "./DictProvider";
 import { locales, type Locale } from "@/lib/dictionary";
 
+/**
+ * Segmented pill toggle — same visual language as ThemeToggle.
+ * Active segment fills with --fg, inverted text. CSS-only state swap
+ * (no framer-motion) so it ships with no layout-shift on hydration.
+ */
 export default function LocaleSwitcher() {
   const current = useLocale();
   const pathname = usePathname() || "/";
 
   return (
     <div
-      role="group"
+      role="tablist"
       aria-label="Language"
-      className="relative inline-flex items-center bg-bg-soft border border-line rounded-full p-1 font-mono text-[0.65rem] tracking-[0.16em] uppercase"
+      className="inline-flex p-[3px] border border-line rounded-full"
+      style={{
+        background: "color-mix(in srgb, var(--bg-soft) 80%, transparent)",
+      }}
     >
       {locales.map((l) => {
         const isActive = l === current;
@@ -23,24 +30,23 @@ export default function LocaleSwitcher() {
           <Link
             key={l}
             href={next as never}
-            aria-current={isActive ? "true" : undefined}
+            role="tab"
+            aria-pressed={isActive}
+            aria-selected={isActive}
             aria-label={`Switch language to ${labelFor(l)}`}
-            className="relative inline-flex items-center justify-center w-9 h-7 transition-colors"
+            className={`
+              font-mono text-[0.62rem] tracking-[0.14em] uppercase
+              px-2.5 py-1.5 rounded-full
+              transition-[background-color,color,transform] duration-[250ms]
+              active:scale-[0.94]
+              ${
+                isActive
+                  ? "bg-fg text-bg"
+                  : "text-muted hover:text-fg"
+              }
+            `}
           >
-            {isActive && (
-              <motion.span
-                layoutId="locale-pill"
-                transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                className="absolute inset-0 rounded-full bg-fg"
-              />
-            )}
-            <span
-              className={`relative z-10 ${
-                isActive ? "text-bg" : "text-muted hover:text-fg-soft"
-              }`}
-            >
-              {l}
-            </span>
+            {l}
           </Link>
         );
       })}

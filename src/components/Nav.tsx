@@ -55,12 +55,13 @@ export default function Nav() {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        {/* top-tools cluster — tight spacing so the three pills read as a unit */}
+        <div className="hidden md:inline-flex items-center gap-2">
           <LocaleSwitcher />
           <ThemeToggle />
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-fg text-bg text-sm font-medium hover:bg-accent hover:text-bg transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-[0.45rem] rounded-full bg-fg text-bg text-sm font-medium hover:bg-accent transition-colors active:scale-[0.97]"
           >
             {dict.nav.cta}
             <span aria-hidden>→</span>

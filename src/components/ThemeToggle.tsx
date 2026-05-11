@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { motion } from "framer-motion";
 import { Sun, Moon } from "lucide-react";
 
+/**
+ * Segmented pill toggle — same visual language as LocaleSwitcher.
+ * Two square icon cells inside the rounded tray; active cell inverts.
+ */
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -13,74 +16,62 @@ export default function ThemeToggle() {
     setMounted(true);
   }, []);
 
-  // Render a stable shell during SSR to avoid hydration mismatch.
-  // The active indicator only mounts after hydration when we know the theme.
+  // Render a stable shell during SSR; only flip to actual theme post-mount
+  // so we don't mismatch between server (always renders one) and client.
   const isDark = mounted && resolvedTheme === "dark";
+  const lightActive = mounted && !isDark;
+  const darkActive = mounted && isDark;
 
   return (
     <div
-      role="group"
+      role="tablist"
       aria-label="Theme"
-      className="relative inline-flex items-center bg-bg-soft border border-line rounded-full p-1"
+      className="inline-flex p-[3px] border border-line rounded-full"
+      style={{
+        background: "color-mix(in srgb, var(--bg-soft) 80%, transparent)",
+      }}
     >
-      <ThemeButton
-        active={mounted && !isDark}
-        layoutId="theme-pill"
-        animatedPill={mounted}
+      <Cell
+        active={lightActive}
         onClick={() => setTheme("light")}
-        ariaLabel="Switch to light mode"
+        ariaLabel="Light theme"
         Icon={Sun}
       />
-      <ThemeButton
-        active={isDark}
-        layoutId="theme-pill"
-        animatedPill={mounted}
+      <Cell
+        active={darkActive}
         onClick={() => setTheme("dark")}
-        ariaLabel="Switch to dark mode"
+        ariaLabel="Dark theme"
         Icon={Moon}
       />
     </div>
   );
 }
 
-type ThemeButtonProps = {
+type CellProps = {
   active: boolean;
-  layoutId: string;
-  animatedPill: boolean;
   onClick: () => void;
   ariaLabel: string;
   Icon: typeof Sun;
 };
 
-function ThemeButton({
-  active,
-  layoutId,
-  animatedPill,
-  onClick,
-  ariaLabel,
-  Icon,
-}: ThemeButtonProps) {
+function Cell({ active, onClick, ariaLabel, Icon }: CellProps) {
   return (
     <button
       type="button"
+      role="tab"
       onClick={onClick}
-      aria-label={ariaLabel}
       aria-pressed={active}
-      className="relative inline-flex items-center justify-center w-9 h-7 transition-colors"
+      aria-selected={active}
+      aria-label={ariaLabel}
+      className={`
+        inline-flex items-center justify-center
+        w-[1.85rem] h-[1.85rem] rounded-full
+        transition-[background-color,color,transform] duration-[250ms]
+        active:scale-[0.94]
+        ${active ? "bg-fg text-bg" : "text-muted hover:text-fg"}
+      `}
     >
-      {active && animatedPill && (
-        <motion.span
-          layoutId={layoutId}
-          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-          className="absolute inset-0 rounded-full bg-fg"
-        />
-      )}
-      <Icon
-        className={`relative z-10 w-3.5 h-3.5 ${
-          active ? "text-bg" : "text-muted"
-        }`}
-        strokeWidth={2}
-      />
+      <Icon className="w-[14px] h-[14px]" strokeWidth={2} />
     </button>
   );
 }
